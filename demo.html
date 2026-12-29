@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrowdFlow | Pedestrian tracking on MOT16</title>
+  <style>
+    :root { color-scheme: light; --ink:#122b2e; --muted:#4d6466; --green:#006b5c; --line:#cdd9d6; }
+    * { box-sizing:border-box }
+    body { margin:0; background:#f7f9f6; color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+    header,main,footer { width:min(1180px,92%); margin:auto }
+    a { color:var(--green); text-underline-offset:3px }
+    a:hover { color:#003e37 }
+    :focus-visible { outline:3px solid #b75300; outline-offset:4px }
+    header,.brand,.pdf,.meta,.jump { display:flex; gap:10px; align-items:center }
+    header { padding:21px 0; border-bottom:1px solid var(--line); justify-content:space-between }
+    .brand { font-size:21px; font-weight:750; letter-spacing:-.6px }
+    .brand svg { color:var(--green) }
+    .pdf { background:var(--ink); color:white; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600 }
+    .pdf:hover { color:white; background:var(--green) }
+    h1,h2,p,figure { margin:0 }
+    h1 { margin:28px 0 6px; font-size:clamp(30px,4vw,51px); letter-spacing:-.045em; line-height:1.1 }
+    .intro { color:var(--muted); margin-bottom:26px; font-size:17px }
+    .gallery { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:28px; align-items:start }
+    video { background:#112626; display:block; width:100%; aspect-ratio:16/9; border-radius:12px; object-fit:contain }
+    .meta { justify-content:space-between; margin:15px 0 7px; flex-wrap:wrap }
+    h2 { font-size:23px; letter-spacing:-.5px; line-height:1.2 }
+    .meta a { font-size:14px; font-weight:600; white-space:nowrap }
+    figcaption p, .note, footer { color:var(--muted) }
+    .eyebrow, .num { text-transform:uppercase; font:600 12px/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em; color:var(--green) }
+    .eyebrow { margin-bottom:12px }
+    .clips { display:grid; gap:10px }
+    button { font:inherit; color:inherit; cursor:pointer }
+    .clip { display:grid; align-items:center; grid-template-columns:105px minmax(0,1fr); gap:13px; text-align:left; background:white; border:1px solid var(--line); padding:11px; border-radius:10px; width:100% }
+    .clip:hover,.jump:hover { border-color:var(--green); background:#edf6f1 }
+    .clip[aria-pressed=true] { background:#e4f3ea; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+    .clip img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:6px }
+    .clip strong { display:block; font-size:17px; letter-spacing:-.3px }
+    .clip small { color:var(--muted); font-size:13px }
+    .num { display:block; font-size:11px }
+    .note { font-size:14px; padding:17px 2px; margin-top:9px }
+    .note b { color:var(--ink) }
+    .jump { margin-top:14px; border:1px solid var(--line); border-radius:6px; padding:8px 12px; color:var(--green); background:transparent; font-size:14px; font-weight:600 }
+    .jump::before { content:""; width:0; height:0; border-left:8px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent }
+    footer { margin-top:32px; border-top:1px solid var(--line); padding:17px 0 24px; display:flex; justify-content:space-between; gap:10px 24px; flex-wrap:wrap; font-size:13px }
+    @media(max-width:970px) {
+      .gallery { grid-template-columns:1fr; gap:24px }
+      .clips { grid-template-columns:repeat(3,minmax(0,1fr)) }
+      .clip { grid-template-columns:1fr; gap:6px; padding:8px; align-items:start }
+      .clip img { aspect-ratio:16/8 }
+      .note { padding:6px 0 0 }
+    }
+    @media(max-width:580px) {
+      header { padding:14px 0 }
+      .brand { font-size:18px; gap:6px }
+      .pdf { font-size:13px; padding:8px 10px; gap:6px }
+      h1 { margin-top:22px }
+      .intro { margin-bottom:18px; font-size:15px }
+      .clips { grid-template-columns:1fr }
+      .clip { grid-template-columns:110px 1fr; align-items:center; gap:13px }
+      .clip img { aspect-ratio:16/10 }
+      .meta { margin-top:11px }
+      h2 { font-size:20px }
+      figcaption p { font-size:15px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M11 3H3v8M21 3h8v8M3 21v8h8m10 0h8v-8"/>
+        <rect x="9" y="9" width="6" height="14" rx="2" fill="currentColor" stroke="none"/>
+        <rect x="18" y="12" width="5" height="11" rx="2" fill="#cf5a27" stroke="none"/>
+      </svg>
+      CrowdFlow
+    </div>
+    <a class="pdf" href="docs/presentation.pdf" target="_blank" rel="noopener">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="14" height="9" rx="1"/><path d="M8 11v3m-4 0h8"/></svg>
+      Slides (PDF)
+    </a>
+  </header>
+  <main>
+    <h1>Pedestrian tracking on MOT16</h1>
+    <p class="intro">A ResNet50 student learns from YOLO26x. StrongSORT links detections across frames.</p>
+    <div class="gallery">
+      <figure>
+        <video controls playsinline preload="metadata" src="media/mot16-09.mp4" poster="media/mot16-09.jpg" aria-labelledby="title" aria-describedby="caption">
+          <a href="media/mot16-09.mp4">Open the storefront video</a>
+        </video>
+        <figcaption aria-live="polite">
+          <div class="meta"><h2 id="title">Storefront crowd</h2><a id="file" href="media/mot16-09.mp4" download>Download MP4</a></div>
+          <p id="caption">Several pedestrians cross in front of the shops. Follow the colored boxes as the group overlaps and separates near the entrance.</p>
+        </figcaption>
+        <button class="jump" type="button">Play from 8 seconds</button>
+      </figure>
+      <aside aria-label="Choose a demonstration">
+        <h2 class="eyebrow">Select a clip</h2>
+        <div class="clips">
+          <button type="button" class="clip" aria-pressed="true" data-start="8">
+            <img src="media/mot16-09.jpg" alt="">
+            <span><span class="num">MOT16-09</span><strong>Storefront crowd</strong><small>Training · 17.5 s</small></span>
+          </button>
+          <button type="button" class="clip" aria-pressed="false" data-start="7" data-caption="The camera moves along a shopping street at night. Watch how the nearest pedestrians overlap while smaller tracks appear farther down the street.">
+            <img src="media/mot16-10.jpg" alt="">
+            <span><span class="num">MOT16-10</span><strong>Night street</strong><small>Validation · 21.8 s</small></span>
+          </button>
+          <button type="button" class="clip" aria-pressed="false" data-start="13" data-caption="The yellow box highlights track 2 with fine-tuned OSNet. It disappears for 29 frames near 14 seconds, then returns with the same ID. The clip spans source frames 3 through 551.">
+            <img src="media/mot16-10-track-2.jpg" alt="">
+            <span><span class="num">MOT16-10</span><strong>Track 2</strong><small>Validation · 18.3 s</small></span>
+          </button>
+        </div>
+        <p class="note"><b>Reading the boxes</b><br>Each number identifies a track within one video. The decimal shows detection confidence. The two night clips show the same street sequence.</p>
+        <span class="num">1080p &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; Silent</span>
+        <noscript><p><a href="media/mot16-10.mp4">Night street MP4</a> · <a href="media/mot16-10-track-2.mp4">Track 2 MP4</a></p></noscript>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Xinran Wang &amp; Jainil Patel · UMKC Deep Learning, 2026</span>
+    <span>Annotated <a href="https://motchallenge.net/data/MOT16/">MOTChallenge footage</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></span>
+  </footer>
+  <script>
+    const clips = [...document.querySelectorAll('.clip')];
+    const video = document.querySelector('video');
+    const caption = document.querySelector('#caption');
+    const jump = document.querySelector('.jump');
+    const file = document.querySelector('#file');
+    clips[0].dataset.caption = caption.textContent;
+    let current = clips[0];
+    for (const clip of clips) {
+      clip.addEventListener('click', () => {
+        if (clip === current) {
+          video.currentTime = 0;
+        } else {
+          current.setAttribute('aria-pressed', 'false');
+          current = clip;
+          current.setAttribute('aria-pressed', 'true');
+          const poster = clip.querySelector('img').getAttribute('src');
+          video.poster = poster;
+          video.src = file.href = poster.replace(/\.jpg$/, '.mp4');
+          document.querySelector('#title').textContent = clip.querySelector('strong').textContent;
+          caption.textContent = clip.dataset.caption;
+          jump.textContent = 'Play from ' + clip.dataset.start + ' seconds';
+        }
+        video.play().catch(() => video.focus());
+      });
+    }
+    jump.addEventListener('click', () => {
+      video.currentTime = Number(current.dataset.start);
+      video.play().catch(() => video.focus());
+    });
+  </script>
+</body>
+</html>
