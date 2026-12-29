@@ -1,0 +1,9 @@
+tracker:
+  name: strongsort
+  max_age: 30
+  min_hits: 3
+  iou_threshold: 0.5
+  cosine_threshold: 0.25
+  nn_budget: 100
+  use_kalman_filter: true
+  reid_weights: weights/osnet_x0_25_msmt17.pt

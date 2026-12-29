@@ -1,0 +1,8 @@
+# Offline student and dataset tests, using Python 3.11 or 3.12.
+torch==2.10.0
+torchvision==0.25.0
+numpy>=2,<3
+Pillow>=11.3,<13
+PyYAML>=6.0.2,<7
+tqdm>=4.67,<5
+pytest>=8.3,<10
